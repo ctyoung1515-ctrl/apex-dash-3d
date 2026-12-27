@@ -1,0 +1,11 @@
+{
+  "name": "apex-dash-3d-signaling",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "peer": "^1.0.2"
+  }
+}
