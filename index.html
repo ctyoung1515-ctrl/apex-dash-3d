@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX DASH 3D</title>
+<style>
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+header {
+  padding: 20px;
+  background: #151515;
+  color: #00eaff;
+}
+canvas {
+  width: 95%;
+  height: 65vh;
+  background: #222;
+  border: 1px solid #00eaff;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>APEX DASH 3D</h1>
+<p>RACING SIMULATOR V4.0</p>
+</header>
+<canvas id="game"></canvas>
+<h3>SELECT YOUR MODE</h3>
+<button onclick="alert('自由驾驶')">FREE DRIVE</button>
+<button onclick="alert('竞速模式')">RACE</button>
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+function draw(){
+canvas.width=canvas.clientWidth;
+canvas.height=canvas.clientHeight;
+ctx.fillStyle="#222";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#444";
+ctx.fillRect(canvas.width*.3,0,canvas.width*.4,canvas.height);
+ctx.strokeStyle="white";
+ctx.setLineDash([25,20]);
+ctx.beginPath();
+ctx.moveTo(canvas.width/2,0);
+ctx.lineTo(canvas.width/2,canvas.height);
+ctx.stroke();
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
